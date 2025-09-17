@@ -3,38 +3,35 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  * {
+    border-color: hsl(210 30% 95%);
   }
   
   body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
     background-color: hsl(210 30% 98%);
     color: hsl(210 20% 10%);
   }
 }
 
 @layer components {
-  .heading1 {
-    @apply text-3xl font-semibold;
+  .btn-primary {
+    @apply bg-primary text-white px-4 py-2 rounded-md font-medium hover:bg-primary/90 transition-colors duration-150;
   }
   
-  .heading2 {
-    @apply text-2xl font-semibold;
+  .btn-secondary {
+    @apply bg-secondary text-white px-4 py-2 rounded-md font-medium hover:bg-secondary/90 transition-colors duration-150;
   }
   
-  .heading3 {
-    @apply text-xl font-semibold;
+  .btn-outline {
+    @apply border border-neutral-500 text-neutral-500 px-4 py-2 rounded-md font-medium hover:bg-neutral-100 transition-colors duration-150;
   }
   
-  .body1 {
-    @apply text-base font-normal leading-7;
+  .card {
+    @apply bg-surface rounded-lg shadow-md p-6;
   }
   
-  .body2 {
-    @apply text-sm font-normal leading-6;
-  }
-  
-  .caption {
-    @apply text-xs font-normal leading-5;
+  .card-elevated {
+    @apply bg-surface rounded-lg shadow-lg p-6;
   }
 }

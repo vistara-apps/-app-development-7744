@@ -1,29 +1,34 @@
-import React, { useState } from 'react'
+import React from 'react'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { AppProvider } from './context/AppContext'
+import AppShell from './components/AppShell'
 import Dashboard from './pages/Dashboard'
-import Routes from './pages/Routes'
+import Jobs from './pages/Jobs'
 import Technicians from './pages/Technicians'
-import Schedule from './pages/Schedule'
+import Customers from './pages/Customers'
+import Routes as RoutesPage from './pages/Routes'
+import Analytics from './pages/Analytics'
+import CustomerPortal from './pages/CustomerPortal'
+import TechnicianApp from './pages/TechnicianApp'
 
 function App() {
-  const [currentPage, setCurrentPage] = useState('dashboard')
-  
-  const renderPage = () => {
-    switch (currentPage) {
-      case 'routes':
-        return <Routes />
-      case 'technicians':
-        return <Technicians />
-      case 'schedule':
-        return <Schedule />
-      default:
-        return <Dashboard />
-    }
-  }
-  
   return (
-    <div className="App">
-      {renderPage()}
-    </div>
+    <AppProvider>
+      <Router>
+        <AppShell>
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/jobs" element={<Jobs />} />
+            <Route path="/technicians" element={<Technicians />} />
+            <Route path="/customers" element={<Customers />} />
+            <Route path="/routes" element={<RoutesPage />} />
+            <Route path="/analytics" element={<Analytics />} />
+            <Route path="/customer-portal" element={<CustomerPortal />} />
+            <Route path="/technician-app" element={<TechnicianApp />} />
+          </Routes>
+        </AppShell>
+      </Router>
+    </AppProvider>
   )
 }
 
